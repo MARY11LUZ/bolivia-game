@@ -1,0 +1,214 @@
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  font-family: 'Courier New', monospace;
+  z-index: 10;
+}
+
+/* Secciones principales del HUD */
+.hud-section {
+  position: absolute;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid #FFD700;
+  padding: 15px;
+  border-radius: 8px;
+  color: #FFD700;
+  text-shadow: 0 0 10px #FFD700;
+}
+
+/* Top Left - Dinero y Reputación */
+.top-left {
+  top: 20px;
+  left: 20px;
+  min-width: 200px;
+}
+
+.money-display {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  animation: pulse 2s infinite;
+}
+
+.reputation {
+  font-size: 16px;
+  color: #FFB6C1;
+  text-shadow: 0 0 8px #FFB6C1;
+}
+
+/* Top Center - Hora y Clima */
+.top-center {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 300px;
+  text-align: center;
+}
+
+.time-display {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.period {
+  font-size: 18px;
+  color: #87CEEB;
+  text-shadow: 0 0 8px #87CEEB;
+  margin-bottom: 8px;
+}
+
+.danger-warning {
+  font-size: 18px;
+  color: #FF0000;
+  text-shadow: 0 0 15px #FF0000;
+  animation: blink 0.5s infinite;
+  font-weight: bold;
+}
+
+/* Top Right - Barra de Hambre */
+.top-right {
+  top: 20px;
+  right: 20px;
+  min-width: 250px;
+}
+
+.hunger-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hunger-label {
+  font-size: 14px;
+  min-width: 60px;
+}
+
+.bar-container {
+  flex: 1;
+  height: 25px;
+  background: rgba(50, 50, 50, 0.9);
+  border: 2px solid #FFD700;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.hunger-fill {
+  background: linear-gradient(90deg, #FF6347 0%, #FFD700 50%, #00AA00 100%);
+}
+
+.hunger-value {
+  min-width: 35px;
+  text-align: right;
+  font-size: 12px;
+}
+
+/* Bottom - Botones de Acción */
+.bottom {
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 3px solid #FFD700;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.hud-button {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #000;
+  border: 2px solid #FF8C00;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hud-button:hover {
+  background: linear-gradient(135deg, #FFA500 0%, #FF8C00 100%);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #FFD700;
+}
+
+.hud-button:active {
+  transform: scale(0.98);
+}
+
+/* Ubicación */
+.location-display {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid #87CEEB;
+  padding: 12px 20px;
+  border-radius: 6px;
+  color: #87CEEB;
+  text-shadow: 0 0 8px #87CEEB;
+  font-size: 16px;
+  min-width: 180px;
+}
+
+/* Animaciones */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes blink {
+  0%, 50%, 100% {
+    opacity: 1;
+  }
+  25%, 75% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive para móvil */
+@media (max-width: 768px) {
+  .hud-section {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .money-display {
+    font-size: 18px;
+  }
+
+  .time-display {
+    font-size: 20px;
+  }
+
+  .bottom {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hud-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
