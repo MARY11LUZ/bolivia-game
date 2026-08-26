@@ -1,0 +1,22 @@
+{
+  "name": "bolivia-game",
+  "version": "1.0.0",
+  "description": "Simulador de vida en mundo abierto - La Paz V1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "three": "^r128",
+    "@react-three/fiber": "^8.13.0",
+    "@react-three/drei": "^9.88.0"
+  },
+  "devDependencies": {
+    "vite": "^4.4.9",
+    "@vitejs/plugin-react": "^4.0.3"
+  }
+}
